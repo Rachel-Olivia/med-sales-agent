@@ -1,0 +1,104 @@
+{
+  "hospitals": [
+    {
+      "name": "Charité – Universitätsmedizin Berlin",
+      "beds": 3011,
+      "level": "university",
+      "city": "Berlin",
+      "country": "Germany",
+      "region": "DACH",
+      "specialties": ["surgery", "oncology", "cardiology"],
+      "procurement_cycle": "6-12 months"
+    },
+    {
+      "name": "Hôpital Européen Georges-Pompidou",
+      "beds": 793,
+      "level": "tertiary",
+      "city": "Paris",
+      "country": "France",
+      "region": "Western Europe",
+      "specialties": ["surgery", "robotics", "urology"],
+      "procurement_cycle": "3-6 months"
+    },
+    {
+      "name": "Ospedale San Raffaele",
+      "beds": 1359,
+      "level": "university",
+      "city": "Milan",
+      "country": "Italy",
+      "region": "Southern Europe",
+      "specialties": ["neurosurgery", "cardiology", "orthopedics"],
+      "procurement_cycle": "3-6 months"
+    },
+    {
+      "name": "Hospital Clínic de Barcelona",
+      "beds": 800,
+      "level": "tertiary",
+      "city": "Barcelona",
+      "country": "Spain",
+      "region": "Southern Europe",
+      "specialties": ["surgery", "transplant", "oncology"],
+      "procurement_cycle": "6-12 months"
+    },
+    {
+      "name": "Amsterdam UMC",
+      "beds": 1300,
+      "level": "university",
+      "city": "Amsterdam",
+      "country": "Netherlands",
+      "region": "Benelux",
+      "specialties": ["surgery", "research", "pediatrics"],
+      "procurement_cycle": "1-3 months"
+    },
+    {
+      "name": "Karolinska University Hospital",
+      "beds": 1600,
+      "level": "university",
+      "city": "Stockholm",
+      "country": "Sweden",
+      "region": "Nordics",
+      "specialties": ["surgery", "oncology", "neurology"],
+      "procurement_cycle": "3-6 months"
+    },
+    {
+      "name": "Guy's and St Thomas' NHS Foundation Trust",
+      "beds": 2100,
+      "level": "tertiary",
+      "city": "London",
+      "country": "United Kingdom",
+      "region": "UK & Ireland",
+      "specialties": ["surgery", "cardiology", "transplant"],
+      "procurement_cycle": "6-12 months"
+    },
+    {
+      "name": "University Hospital Zurich",
+      "beds": 950,
+      "level": "university",
+      "city": "Zurich",
+      "country": "Switzerland",
+      "region": "DACH",
+      "specialties": ["surgery", "orthopedics", "robotics"],
+      "procurement_cycle": "3-6 months"
+    }
+  ],
+  "industry_reports": [
+    {
+      "id": "eu-medtech-2026",
+      "title": "EU Medical Device Procurement Trends 2026",
+      "summary": "EU hospitals increasingly adopt robotic surgery systems. Germany and France lead procurement volume. GDPR and MDR compliance are mandatory for vendor selection.",
+      "tags": ["procurement", "robotics", "compliance"]
+    },
+    {
+      "id": "mdr-compliance",
+      "title": "MDR Compliance Checklist for Sales Teams",
+      "summary": "All medical devices sold in EU must have CE marking under MDR 2017/745. Sales reps must verify UDI registration and technical documentation before quoting.",
+      "tags": ["compliance", "MDR", "sales"]
+    },
+    {
+      "id": "dach-buying-cycle",
+      "title": "DACH Region Hospital Buying Cycle",
+      "summary": "German hospitals require tender processes (Vergabeverfahren) for purchases above €25,000. Decision committees include Klinikdirektor, Ärztlicher Direktor, and Medizintechnik.",
+      "tags": ["DACH", "procurement", "process"]
+    }
+  ]
+}
