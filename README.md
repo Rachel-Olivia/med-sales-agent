@@ -27,9 +27,41 @@ uvicorn api:app --host 0.0.0.0 --port 8000 --reload
 
 ### 2. 打开微信小程序
 
-1. 使用 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html) 导入 `miniprogram/` 目录
-2. 在「详情 → 本地设置」中勾选 **不校验合法域名**（开发阶段）
-3. 默认 API 地址为 `http://127.0.0.1:8000`，可在小程序内「服务器设置」中修改
+> **重要**：`miniprogram` 目录在分支 `cursor/wechat-miniprogram-hospital-agent-cca2` 上。如果你本地只有 `README.md`，请先拉取该分支或合并 [PR #2](https://github.com/Rachel-Olivia/med-sales-agent/pull/2)。
+
+```bash
+# 如果本地还没有 miniprogram 目录，执行：
+git fetch origin
+git checkout cursor/wechat-miniprogram-hospital-agent-cca2
+# 或者合并 PR 后使用 main
+```
+
+在微信开发者工具中导入项目，**任选一种方式**：
+
+| 方式 | 选择的目录 |
+|------|-----------|
+| **推荐** | 仓库根目录 `med-sales-agent/`（内含 `project.config.json`，会自动识别 `miniprogram/`） |
+| 备选 | 子目录 `med-sales-agent/miniprogram/`（内含 `app.json`） |
+
+操作步骤：
+1. 打开 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
+2. 点击 **「+」** → **「导入项目」**
+3. **目录** 选择上面表格中的路径（不要选错到 `backend/`）
+4. **AppID** 选「测试号」或「游客模式」即可
+5. 在「详情 → 本地设置」中勾选 **不校验合法域名**（开发阶段）
+6. 默认 API 地址为 `http://127.0.0.1:8000`，可在小程序内「服务器设置」中修改
+
+本地目录结构应如下：
+
+```
+med-sales-agent/
+├── project.config.json   ← 微信工具在根目录导入时读这个
+├── miniprogram/          ← 小程序代码在这里
+│   ├── app.json
+│   ├── app.js
+│   └── pages/
+└── backend/              ← Python 后端，不要导入到微信工具
+```
 
 ### 3. 运行模式
 
