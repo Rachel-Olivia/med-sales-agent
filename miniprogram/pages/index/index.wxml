@@ -1,0 +1,86 @@
+<view class="page">
+  <view class="header">
+    <view class="title">欧洲医院智能筛选</view>
+    <view class="subtitle">基于 LangChain + Gemini 的医疗销售助理</view>
+    <view class="status" wx:if="{{serverStatus}}">
+      <text class="status-dot {{serverOnline ? 'online' : 'offline'}}"></text>
+      <text>{{serverStatus}}</text>
+    </view>
+  </view>
+
+  <scroll-view
+    class="chat-list"
+    scroll-y
+    scroll-with-animation
+    scroll-into-view="{{scrollIntoView}}"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="message-list">
+      <block wx:for="{{messages}}" wx:key="id">
+        <view class="message {{item.role}}" id="msg-{{item.id}}">
+          <view class="avatar">{{item.role === 'user' ? '我' : 'AI'}}</view>
+          <view class="bubble">
+            <text user-select>{{item.content}}</text>
+            <view class="meta" wx:if="{{item.mode}}">模式：{{item.mode}}</view>
+          </view>
+        </view>
+      </block>
+
+      <view class="message assistant loading" wx:if="{{loading}}" id="msg-loading">
+        <view class="avatar">AI</view>
+        <view class="bubble">
+          <text>正在分析医院数据...</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="quick-actions">
+    <view
+      class="chip"
+      wx:for="{{quickQuestions}}"
+      wx:key="*this"
+      data-question="{{item}}"
+      bindtap="onQuickQuestion"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="input-bar">
+    <input
+      class="question-input"
+      placeholder="描述筛选条件，例如：预算超过100万欧元..."
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+      disabled="{{loading}}"
+    />
+    <button class="send-btn" bindtap="onSend" loading="{{loading}}" disabled="{{loading || !inputValue}}">
+      发送
+    </button>
+  </view>
+
+  <view class="settings-toggle" bindtap="toggleSettings">
+    <text>{{showSettings ? '收起设置' : '服务器设置'}}</text>
+  </view>
+
+  <view class="settings-panel" wx:if="{{showSettings}}">
+    <view class="setting-item">
+      <text class="label">API 地址</text>
+      <input
+        class="setting-input"
+        value="{{apiBaseUrl}}"
+        bindinput="onApiUrlInput"
+        placeholder="http://127.0.0.1:8000"
+      />
+    </view>
+    <view class="setting-item row">
+      <text class="label">使用 AI Agent</text>
+      <switch checked="{{useAgent}}" bindchange="onAgentToggle" color="#1a73e8" />
+    </view>
+    <button class="save-btn" bindtap="saveSettings">保存并检测连接</button>
+  </view>
+</view>
